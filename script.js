@@ -10,6 +10,22 @@ const score = JSON.parse(localStorage.getItem('score')) || {wins: 0, losses: 0, 
 
         updateScoreElement();
 
+        let isAutoPlaying = false;
+        let intervalID;
+
+        function autoPlay() {
+            if (!isAutoPlaying) {
+                intervalID = setInterval(function() {
+                    const playerMove = pickComputerMove();
+                    playGame(playerMove);
+                }, 1000);
+                isAutoPlaying = true;
+            }  else {
+                clearInterval(intervalID);
+                isAutoPlaying = false;
+            } 
+        }
+
         function playGame(playerMove) {
             const computerMove = pickComputerMove();
 
